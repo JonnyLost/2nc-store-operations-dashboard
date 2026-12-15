@@ -133,3 +133,17 @@ body.modern-offline .m-empty-card { padding:24px 12px; border:1px dashed #495264
   body.modern-offline #modern-root { display:none !important; }
   body.modern-offline.modern-tool-mode .page.active { display:block !important; }
 }
+
+/* Keep operating date and fiscal-week controls available in the detailed tools. */
+body.modern-offline.modern-tool-mode .topbar {
+  display: flex !important;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 18px 26px;
+  background: #f2f0eb;
+  color: #171717;
+}
+body.modern-offline.modern-tool-mode .topbar h1 { color: #171717; }
+@media (max-width: 670px) {
+ body.modern-offline.modern-tool-mode .topbar { padding: 16px; display: flex !important; flex-wrap: wrap; }
+}
