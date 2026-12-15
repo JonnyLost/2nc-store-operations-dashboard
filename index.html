@@ -7,7 +7,7 @@
     <meta
       name="description"
       content="Retail store daily operations dashboard, schedule, goals, agenda, and nightly report.">
-    <title>2NC Store Operations</title>
+    <title>2NC Command Center — Offline</title>
     <link rel="icon" type="image/svg+xml" href="assets/icon/store-ops-icon.svg">
     <link rel="apple-touch-icon" href="assets/icon/store-ops-icon.svg">
     <link rel="manifest" href="manifest.webmanifest">
@@ -25,8 +25,8 @@
       <nav class="suite-spaces" aria-label="2NC applications">
         <a class="current" href="#" data-go="today">Command Center</a>
         <a href="#page-schedule" data-go="schedule">Store Operations</a>
-        <a href="https://jonathoncox.com/performance-analytics/">Insights</a>
-        <a href="https://jonathoncox.com/authority-suite/">Authority Suite</a>
+        <span title="Unavailable offline">Insights (online)</span>
+        <span title="Unavailable offline">Authority Suite (online)</span>
       </nav>
       <div class="suite-header-actions">
         <button type="button" class="suite-tools-button" id="all-tools-button" aria-controls="all-tools-drawer" aria-expanded="false">
@@ -759,8 +759,7 @@
       <div id="production-dialog-content"></div>
     </dialog>
 
-    <script src="config.js"></script>
-    <script src="production.js"></script>
+    <script src="offline.js"></script>
     <script src="app.js?v=1.5.0"></script>
   </body>
 </html>
