@@ -147,3 +147,12 @@ body.modern-offline.modern-tool-mode .topbar h1 { color: #171717; }
 @media (max-width: 670px) {
  body.modern-offline.modern-tool-mode .topbar { padding: 16px; display: flex !important; flex-wrap: wrap; }
 }
+
+/* Tool mode mounts above the original app rather than leaving a full-height blank shell. */
+body.modern-offline.modern-tool-mode #modern-root {
+  min-height: 0 !important;
+  padding-bottom: 0 !important;
+  overflow: visible;
+}
+body.modern-offline.modern-tool-mode #modern-root .m-header,
+body.modern-offline.modern-tool-mode #modern-root .m-menu { display:none !important; }
