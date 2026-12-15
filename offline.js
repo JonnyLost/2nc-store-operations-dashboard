@@ -1,38 +1,65 @@
-// Standalone offline adapter. No network or authentication.
+// Command Center standalone offline edition: no authentication, API calls or cloud sync.
 (() => {
-  const STORE_KEY = "store-operations-production-v1";
+  "use strict";
+  const KEY = "store-operations-production-v1";
+  const pad = n => String(n).padStart(2, "0");
+  const localDate = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+
+  function cleanState(state) {
+    const start = new Date(); start.setHours(12, 0, 0, 0);
+    start.setDate(start.getDate() - start.getDay());
+    const dates = Array.from({ length: 7 }, (_, i) => {
+      const d = new Date(start); d.setDate(start.getDate() + i); return localDate(d);
+    });
+    const zeros = obj => Object.fromEntries(Object.keys(obj || {}).map(k => [k, typeof obj[k] === "number" ? 0 : {}]));
+    return {
+      ...state,
+      store: { number: "2102", name: "Dayton", gm: "Jonathon", weekStart: "Sunday" },
+      operatingDate: localDate(new Date()),
+      selectedScheduleDay: new Date().getDay(),
+      associates: [],
+      budgets: state.budgets.map((row, i) => ({
+        ...row, date: dates[i], budget: 0, lastYear: 0, buybackGoal: 0,
+        lyBuybackUnits: 0, lyBuybackRatio: 0, payrollBudget: 0,
+        isHoliday: false, holidayName: "", holidayMultiplier: 1.5
+      })),
+      weeklySchedule: Array.from({ length: 7 }, () => []),
+      priorities: [], teamMessage: "", results: zeros(state.results),
+      actualHoursByDate: {}, beforeToday: zeros(state.beforeToday),
+      contests: [], contestsEnabled: false, communications: [],
+      reportSnapshots: [], dailyWorkflow: {}, weeks: {}, associateDaily: {},
+      offlineTasks: [],
+      nightly: { mod: "", wins: "", opportunities: "", followup: "", handoff: "" }
+    };
+  }
   function exportBackup(state) {
-    const payload = { format: "2nc-command-center-offline", version: 1, exportedAt: new Date().toISOString(), state };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], {type: "application/json"});
+    const payload = { format: "2nc-command-center-offline", version: "1.1", exportedAt: new Date().toISOString(), state };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url; a.download = "2NC-Command-Center-Backup-" + new Date().toISOString().slice(0,10) + ".json";
-    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    a.href = url;
+    a.download = "Command-Center-2102-" + localDate(new Date()) + ".json";
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
   function init(app) {
+    // Only fresh installations start clean. Never overwrite data saved by an earlier edition.
+    if (!localStorage.getItem(KEY)) app.replaceState(cleanState(app.getState()), "Ready for local setup.");
     const status = document.querySelector("#sync-status-title");
     const detail = document.querySelector("#sync-status-detail");
     if (status) status.textContent = "Offline edition";
-    if (detail) detail.textContent = "Saved in this browser only";
-    const gate = document.querySelector("#auth-gate");
-    if (gate) gate.hidden = true;
-    const note = document.querySelector("#production-note");
-    if (note) note.textContent = "Offline edition: use Export backup regularly. Data stays on this computer.";
-    const restore = document.querySelector("#restore-backup-file");
-    if (restore) restore.addEventListener("change", async () => {
-      const file = restore.files?.[0]; if (!file) return;
-      try {
-        const data = JSON.parse(await file.text());
-        const state = data.state || data;
-        if (!state || typeof state !== "object" || Array.isArray(state) || !state.store || !state.weeklySchedule) throw new Error("Not a compatible Command Center backup.");
-        if (!confirm("Replace all locally saved Command Center data with this backup?")) return;
-        app.replaceState(state, "Backup restored locally.");
-      } catch(e) { app.showToast(e.message || "Could not restore backup."); }
-      finally { restore.value = ""; }
-    });
-    document.querySelectorAll("#cloud-backup, #dialog-cloud-backup").forEach(el => el.hidden = true);
-    const account = document.querySelector("#account-button");
-    if (account) account.hidden = true;
+    if (detail) detail.textContent = "Saved only in this browser";
+    const note = document.querySelector("#environment-note");
+    if (note) note.innerHTML = "<strong>Offline edition:</strong> this copy does not sync. Export a backup regularly. Only store work data here if company IT permits it.";
+    const oldCloud = document.querySelector("#last-cloud-backup");
+    if (oldCloud) oldCloud.textContent = "Local backups are portable JSON files. Save them to an approved location.";
+    document.querySelectorAll("#cloud-backup, #dialog-cloud-backup, #account-menu").forEach(el => { el.hidden = true; el.style.display = "none"; });
+    const gate = document.querySelector("#auth-gate"); if (gate) gate.hidden = true;
   }
-  window.StoreOpsProduction = { init, queueSave: () => {}, exportBackup, createCloudBackup: () => alert("Cloud backups are unavailable in the offline edition."), openAccount: () => alert("Offline edition: no account required.") };
+  window.StoreOpsProduction = {
+    init, queueSave() {}, exportBackup,
+    createCloudBackup() { alert("Cloud backups are not part of the offline edition."); },
+    openAccount() { alert("No sign-in is required for the offline edition."); },
+    resetDemo(app) { app.replaceState(cleanState(app.getState()), "Fresh Store 2102 workspace created."); }
+  };
 })();
