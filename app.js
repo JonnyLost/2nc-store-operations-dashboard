@@ -362,6 +362,7 @@ function persist(message = "Saved. Dashboard and agenda updated.") {
   snapshotCurrentWeek();
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   window.StoreOpsProduction?.queueSave(clone(state));
+  window.dispatchEvent(new Event("storeops-state-changed"));
   showToast(message);
 }
 function showToast(message) {
