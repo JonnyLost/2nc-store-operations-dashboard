@@ -196,6 +196,12 @@
     });
   }
   function goToTool(id) {
+    // Some original management pages are suppressed in Quick mode. Re-enable Full first.
+    var savedState = state();
+    if (savedState.dashboardMode === "quick") {
+      var fullMode = document.querySelector('[data-dashboard-mode="full"]');
+      if (fullMode) fullMode.click();
+    }
     document.body.classList.add("modern-tool-mode");
     $("#m-menu").hidden = true;
     var nav = document.querySelector('.nav-link[data-page="' + id + '"]');
