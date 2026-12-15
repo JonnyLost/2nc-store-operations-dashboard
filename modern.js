@@ -270,6 +270,10 @@
       title: title, dueDate: due, assignedTo: $("#m-task-owner").value, completed: false });
     $("#m-task-dialog").close(); $("#m-task-form").reset(); save(st, "Task saved locally.");
   });
+  // Legacy editor saves and JSON backup restores notify the modern cards immediately.
+  window.addEventListener("storeops-state-changed", function () {
+    if (!document.body.classList.contains("modern-tool-mode")) render();
+  });
   // The legacy app owns backup restoration. Refresh the new view after it replaces state.
   var oldReplace = api.replaceState;
   api.replaceState = function () {
