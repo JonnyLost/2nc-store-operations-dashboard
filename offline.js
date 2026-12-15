@@ -8,12 +8,17 @@
   function cleanState(state) {
     const start = new Date(); start.setHours(12, 0, 0, 0);
     start.setDate(start.getDate() - start.getDay());
+    const anchor = new Date(2026, 6, 26, 12);
+    const elapsedWeeks = Math.round((start.getTime() - anchor.getTime()) / 604800000);
+    const weeksFromFY27 = 25 + elapsedWeeks;
+    const fiscalYear = 2027 + Math.floor(weeksFromFY27 / 52);
+    const fiscalWeek = ((weeksFromFY27 % 52) + 52) % 52 + 1;
     const dates = Array.from({ length: 7 }, (_, i) => {
       const d = new Date(start); d.setDate(start.getDate() + i); return localDate(d);
     });
     const zeros = obj => Object.fromEntries(Object.keys(obj || {}).map(k => [k, typeof obj[k] === "number" ? 0 : {}]));
     return {
-      ...state,
+      ...state, fiscalYear, fiscalWeek,
       store: { number: "2102", name: "Dayton", gm: "Jonathon", weekStart: "Sunday" },
       operatingDate: localDate(new Date()),
       selectedScheduleDay: new Date().getDay(),
