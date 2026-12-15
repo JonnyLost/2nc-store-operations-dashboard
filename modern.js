@@ -29,6 +29,7 @@
       '<button type="button" data-modern="restore">Restore data backup</button>' +
       '<button type="button" data-modern="tools">All management tools</button>' +
       '<button type="button" data-modern="settings">Store settings</button>' +
+      '<button type="button" data-modern="fresh">Start a clean Store 2102 workspace</button>' +
       '<span class="m-small" style="padding:9px">Offline — local data only. No login or sync.</span>' +
     '</div>' +
     '<div class="m-tool-banner" id="modern-tool-banner">' +
@@ -232,6 +233,14 @@
     if (name === "close-menu") { $("#m-menu").hidden = true; return; }
     if (name === "tools") { showTools(); return; }
     if (name === "settings") { goToTool("setup"); return; }
+    if (name === "fresh") {
+      if (window.confirm("Replace all locally saved Command Center data with a new empty Store 2102 workspace? A backup will be downloaded first. This cannot be undone without restoring that file.")) {
+        window.StoreOpsProduction.exportBackup(state());
+        window.StoreOpsProduction.resetDemo(api);
+        backToDashboard();
+      }
+      return;
+    }
     if (name === "return") { backToDashboard(); return; }
     if (name === "backup") { $("#m-menu").hidden = true; window.StoreOpsProduction.exportBackup(state()); return; }
     if (name === "restore") { $("#m-menu").hidden = true; document.querySelector("#restore-backup-file").click(); return; }
