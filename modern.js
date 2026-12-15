@@ -51,7 +51,7 @@
       '<label>Assigned to<select id="m-task-owner"><option value="Jonathon">Jonathon (me)</option></select></label>' +
       '<div class="m-dialog-actions"><button type="button" class="m-button" data-modern="cancel-task">Cancel</button><button type="submit" class="m-button m-button-primary">Save task</button></div>' +
     '</form></dialog>';
-  document.body.appendChild(root);
+  document.body.insertBefore(root, document.body.firstChild);
   var $ = function (s) { return root.querySelector(s); };
   function escapeText(v) {
     return String(v == null ? "" : v)
