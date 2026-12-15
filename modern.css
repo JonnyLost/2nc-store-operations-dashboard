@@ -89,7 +89,7 @@ body.modern-offline .m-nav button { cursor:pointer; border:0; background: transp
 body.modern-offline .m-nav button[aria-current="page"] { background:linear-gradient(135deg,#124a87,#1c426d); color:#83baff; }
 body.modern-offline .m-nav svg { width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
 body.modern-offline .m-utility { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:18px; }
-body.modern-offline .m-menu { position:absolute; right:clamp(18px,3.5vw,44px); top:102px; background:#1d2737; border:1px solid #4a576b; padding: 14px; border-radius:17px; box-shadow:0 22px 60px #0009; z-index:100; width:min(300px,90vw); display:grid; gap:6px; }
+body.modern-offline .m-menu { position:fixed; right:clamp(18px,3.5vw,44px); bottom:100px; top:auto; max-height:calc(100vh - 132px); overflow-y:auto; background:#1d2737; border:1px solid #4a576b; padding: 14px; border-radius:17px; box-shadow:0 22px 60px #0009; z-index:100; width:min(300px,90vw); display:grid; gap:6px; }
 body.modern-offline .m-menu[hidden], body.modern-offline [hidden] { display:none !important; }
 body.modern-offline .m-menu button { text-align:left; padding:12px; border:0; cursor:pointer; color:#e7eefc; background:transparent; border-radius:9px; }
 body.modern-offline .m-menu button:hover { background:#ffffff17; }
